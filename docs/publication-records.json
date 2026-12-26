@@ -1,0 +1,243 @@
+{
+  "retrieved": "2026-12-01",
+  "provider": "Crossref REST /works, selected deposited fields",
+  "records": [
+    {
+      "DOI": "10.2469/faj.v58.n4.2453",
+      "type": "journal-article",
+      "title": [
+        "The Statistics of Sharpe Ratios"
+      ],
+      "container-title": [
+        "Financial Analysts Journal"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2002,
+            7
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2002,
+            7
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2019,
+            1,
+            2
+          ]
+        ]
+      },
+      "volume": "58",
+      "issue": "4",
+      "page": "36-52",
+      "publisher": "Informa UK Limited",
+      "authors_as_deposited": [
+        {
+          "given": "Andrew W.",
+          "family": "Lo"
+        }
+      ],
+      "source": "https://api.crossref.org/works/10.2469/faj.v58.n4.2453"
+    },
+    {
+      "DOI": "10.3905/jpm.2014.40.5.094",
+      "type": "journal-article",
+      "title": [
+        "The Deflated Sharpe Ratio:\n                    <i>Correcting for Selection Bias, Backtest</i>\n                    <i>Overfitting, and Non-Normality</i>"
+      ],
+      "container-title": [
+        "The Journal of Portfolio Management"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2014,
+            9,
+            30
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2014,
+            9,
+            30
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2014,
+            9,
+            30
+          ]
+        ]
+      },
+      "volume": "40",
+      "issue": "5",
+      "page": "94-107",
+      "publisher": "With Intelligence LLC",
+      "authors_as_deposited": [
+        {
+          "given": "David H.",
+          "family": "Bailey"
+        },
+        {
+          "given": "Marcos",
+          "family": "López de Prado"
+        }
+      ],
+      "source": "https://api.crossref.org/works/10.3905/jpm.2014.40.5.094"
+    },
+    {
+      "DOI": "10.21314/jcf.2016.322",
+      "type": "journal-article",
+      "title": [
+        "The probability of backtest overfitting"
+      ],
+      "container-title": [
+        "The Journal of Computational Finance"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2016,
+            9
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2016,
+            9
+          ]
+        ]
+      },
+      "publisher": "Infopro Digital Services Limited",
+      "authors_as_deposited": [
+        {
+          "given": "David",
+          "family": "Bailey"
+        },
+        {
+          "given": "Jonathan",
+          "family": "Borwein"
+        },
+        {
+          "given": "Marcos",
+          "family": "López de Prado"
+        },
+        {
+          "given": "Qiji Jim",
+          "family": "Zhu"
+        }
+      ],
+      "source": "https://api.crossref.org/works/10.21314/JCF.2016.322"
+    },
+    {
+      "DOI": "10.3905/jfds.2022.1.098",
+      "type": "journal-article",
+      "title": [
+        "Meta-Labeling: Theory and Framework"
+      ],
+      "container-title": [
+        "The Journal of Financial Data Science"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            6,
+            23
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2022,
+            7,
+            31
+          ]
+        ]
+      },
+      "published-online": {
+        "date-parts": [
+          [
+            2022,
+            6,
+            23
+          ]
+        ]
+      },
+      "volume": "4",
+      "issue": "3",
+      "page": "31-44",
+      "publisher": "With Intelligence LLC",
+      "authors_as_deposited": [
+        {
+          "given": "Jacques Francois",
+          "family": "Joubert"
+        }
+      ],
+      "source": "https://api.crossref.org/works/10.3905/jfds.2022.1.098"
+    },
+    {
+      "DOI": "10.1016/j.knosys.2024.112477",
+      "type": "journal-article",
+      "title": [
+        "Backtest overfitting in the machine learning era: A comparison of out-of-sample testing methods in a synthetic controlled environment"
+      ],
+      "container-title": [
+        "Knowledge-Based Systems"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            12
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2024,
+            12
+          ]
+        ]
+      },
+      "volume": "305",
+      "page": "112477",
+      "article-number": "112477",
+      "publisher": "Elsevier BV",
+      "authors_as_deposited": [
+        {
+          "given": "Hamid",
+          "family": "Arian"
+        },
+        {
+          "given": "Daniel",
+          "family": "Norouzi Mobarekeh"
+        },
+        {
+          "given": "Luis",
+          "family": "Seco"
+        }
+      ],
+      "source": "https://api.crossref.org/works/10.1016/j.knosys.2024.112477"
+    }
+  ]
+}

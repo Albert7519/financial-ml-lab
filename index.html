@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Financial ML Lab | Aibo Ge</title>
+<style>html{color-scheme:dark;background:#0d100f;color:white}body{margin:0;padding:clamp(16px,5vw,64px)}</style>
+</head><body>
+<!-- start case -->
+<style>/* The same component runs in a standalone file and inside the project explorer. */
+.lab {
+  --ink: #eff5ef;
+  --dull: #b3c0b8;
+  --mint: #acf0c5;
+  --gold: #f1bf8c;
+  --sky: #a3cdff;
+  --line: #344239;
+  --dim: #1f2b25;
+  --code: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font:
+    16px/1.55 "Instrument Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  max-width: 1100px;
+  margin: 0 auto 44px;
+  overflow-wrap: anywhere;
+}
+.lab * {
+  box-sizing: border-box;
+}
+.lab h1,
+.lab h2,
+.lab p,
+.lab figure {
+  margin: 0;
+}
+.lab h1 {
+  font-size: clamp(2.15rem, 4.6vw, 3.9rem);
+  font-weight: 580;
+  line-height: 1.07;
+  letter-spacing: -0.052em;
+  margin: 10px 0 14px;
+  text-wrap: balance;
+}
+.lab .lead {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.55;
+  max-width: 74ch;
+  color: #c1cfc5;
+}
+.lab .over,
+.lab .stamp,
+.lab .small,
+.lab .cap,
+.lab .hint {
+  font: 0.78rem/1.55 var(--code);
+  color: var(--dull);
+}
+.lab .over {
+  color: var(--mint);
+}
+.lab .experiment-box {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #121916;
+  margin: 26px 0 0;
+}
+.lab .topline {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 20px;
+  background: #18201c;
+}
+.lab .topline h2 {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  font-weight: 560;
+}
+.lab .surface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(236px, 29%);
+  align-items: stretch;
+}
+.lab .visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 32px);
+  min-width: 0;
+  background: #101613;
+}
+.lab .dash {
+  display: grid;
+  gap: 19px;
+  align-content: center;
+  padding: 20px 22px;
+  border-left: 1px solid var(--line);
+}
+.lab .dash label,
+.lab .label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 7px;
+  font-weight: 520;
+  font-size: 0.93rem;
+}
+.lab .dash output,
+.lab .label output {
+  font: 0.88rem var(--code);
+  color: var(--mint);
+}
+.lab input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--mint);
+  height: 24px;
+  display: block;
+  cursor: pointer;
+}
+.lab select,
+.lab button,
+.lab .button {
+  border: 1px solid #44564b;
+  color: var(--ink);
+  background: #18211c;
+  border-radius: 4px;
+  cursor: pointer;
+  font: 0.83rem/1.35 var(--code);
+  padding: 9px 11px;
+  min-height: 39px;
+}
+.lab select {
+  width: 100%;
+  font-size: 0.89rem;
+}
+.lab .options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lab .options button {
+  flex: 1 0 auto;
+}
+.lab button:hover,
+.lab select:hover,
+.lab .button:hover {
+  border-color: var(--mint);
+}
+.lab button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #20392b;
+  color: var(--mint);
+}
+.lab button.cta {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #0c2317;
+  font-weight: 600;
+}
+.lab button.cta:hover {
+  background: #d9ffe7;
+}
+.lab :focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+.lab .metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  background: #151e19;
+}
+.lab .metrics > div {
+  padding: 14px 20px;
+}
+.lab .metrics > div + div {
+  border-left: 1px solid var(--line);
+}
+.lab strong,
+.lab b {
+  font-weight: 590;
+}
+.lab .metrics strong {
+  font: 500 clamp(1.4rem, 2.5vw, 2rem) / 1.35 var(--code);
+  display: block;
+  letter-spacing: -0.045em;
+  color: var(--mint);
+}
+.lab .metrics > div:nth-child(2) strong {
+  color: var(--gold);
+}
+.lab .metrics span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--dull);
+}
+.lab .plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--code);
+}
+.lab .yellow {
+  color: var(--gold);
+}
+.lab .green {
+  color: var(--mint);
+}
+.lab .notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 44px;
+  margin-top: 32px;
+}
+.lab .notes h2,
+.lab details summary {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  font-weight: 570;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.lab .notes p,
+.lab details p,
+.lab .explain {
+  color: #bfcac2;
+  line-height: 1.65;
+}
+.lab .explain {
+  font-size: 0.93rem;
+  margin: 12px 0;
+}
+.lab details {
+  margin: 25px 0;
+  padding: 17px 0 10px;
+  border-block: 1px solid var(--line);
+}
+.lab summary {
+  cursor: pointer;
+}
+.lab details p {
+  max-width: 86ch;
+  margin: 10px 0;
+}
+.lab .credit {
+  margin-top: 24px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--dull);
+  font: 0.78rem/1.6 var(--code);
+}
+.lab a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lab .tablebox {
+  overflow-x: auto;
+}
+.lab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--code);
+  font-size: 0.84rem;
+}
+.lab td,
+.lab th {
+  text-align: right;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.lab th {
+  color: var(--dull);
+  font-weight: 400;
+}
+.lab td:first-child,
+.lab th:first-child {
+  text-align: left;
+}
+.lab .note {
+  font-size: 0.87rem;
+  color: var(--dull);
+  line-height: 1.45;
+}
+.lab [hidden] {
+  display: none !important;
+}
+@media (max-width: 820px) {
+  .lab .surface {
+    grid-template-columns: 1fr;
+  }
+  .lab .dash {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    padding: 16px;
+    gap: 15px;
+  }
+  .lab .wide {
+    grid-column: 1/-1;
+  }
+  .lab .notes {
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  .lab .topline {
+    padding: 12px 15px;
+  }
+  .lab .metrics > div {
+    padding: 10px;
+  }
+  .lab .stamp {
+    font-size: 0.68rem;
+    text-align: right;
+  }
+  .lab .metrics span {
+    font-size: 0.78rem;
+  }
+  .lab .visual {
+    gap: 10px;
+  }
+  .lab select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .lab .metrics strong {
+    font-size: clamp(1rem, 4.6vw, 1.35rem);
+  }
+  .lab .metrics > div {
+    padding: 11px 8px;
+  }
+  .lab .visual {
+    padding: 15px 12px;
+  }
+  .lab .dash {
+    padding: 14px 12px;
+    gap: 14px 12px;
+  }
+  .lab .dash button,
+  .lab .button {
+    padding: 9px 7px;
+    font-size: 0.78rem;
+  }
+  .lab .topline {
+    flex-wrap: wrap;
+    gap: 3px 8px;
+  }
+  .lab table {
+    font-size: 0.74rem;
+  }
+  .lab .small,
+  .lab .hint,
+  .lab .cap {
+    font-size: 0.72rem;
+  }
+  .lab .notes {
+    margin-top: 24px;
+  }
+}
+@media print {
+  .lab {
+    break-inside: auto;
+    print-color-adjust: exact;
+  }
+  .lab button.cta {
+    display: none;
+  }
+  .lab .experiment-box {
+    break-inside: avoid;
+  }
+}
+.lab .barline {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 14px;
+  font: 0.88rem var(--code);
+  align-items: center;
+  margin: 16px 0;
+}
+.lab .track {
+  display: block;
+  height: 15px;
+  background: var(--dim);
+  border-radius: 2px;
+}
+.lab .track i {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+  border-radius: 2px;
+}
+.lab .barline:last-child i {
+  background: var(--gold);
+}</style>
+<article class="lab" aria-labelledby="case-title">
+<header><p class="over">Empirical finance  /  Simulation study</p><h1 id="case-title">How much skill can a search invent?</h1><p class="lead">Give every strategy the same expected return of zero. A larger search still turns up a better-looking winner. Follow that winner into a fresh year and the apparent edge disappears.</p></header>
+<noscript>Please enable JavaScript for the interactive experiment. The study notes below are static.</noscript>
+<section class="experiment-box" aria-labelledby="pool-heading">
+  <div class="topline">
+    <h2 id="pool-heading">One winner, two samples</h2>
+    <span class="stamp">2,048 trials · annualised Sharpe</span>
+  </div>
+  <div class="surface">
+    <div class="visual">
+      <p class="cap">
+        <span class="green">● Training</span> &nbsp; <span class="yellow">◆ Held out</span> &nbsp;
+        / &nbsp; 95% MC intervals
+      </p>
+      <svg
+        class="plot"
+        viewBox="0 0 600 270"
+        id="chart"
+        role="img"
+        aria-label="Training Sharpe rises as the pool expands while the test result remains near zero"
+      ></svg>
+    </div>
+    <div class="dash">
+      <div class="wide">
+        <p class="label">Candidates in the search</p>
+        <div class="options" id="pools">
+          <button value="1">1</button><button value="4">4</button><button value="16">16</button
+          ><button value="64">64</button>
+        </div>
+      </div>
+      <p id="estimate" class="note wide"></p>
+      <p class="small wide">
+        The horizontal axis gives pool size. The gap uses unrounded means for the same winners.
+      </p>
+    </div>
+  </div>
+  <div class="metrics" aria-live="polite">
+    <div><span>Training mean</span><strong id="train"></strong></div>
+    <div><span>Test mean</span><strong id="test"></strong></div>
+    <div><span>Optimism gap</span><strong id="gap"></strong></div>
+  </div>
+</section>
+<div class="notes">
+  <section>
+    <h2>Why the winner regresses</h2>
+    <p>
+      Each candidate receives 252 independent daily returns for selection and another 252 for
+      testing. The best training score rewards both signal and luck. Here there is only luck, and
+      the second sample has its own independent draw.
+    </p>
+  </section>
+  <section>
+    <h2>Can a stricter threshold help?</h2>
+    <p>
+      The next study fixes the pool at 16. For each simulated winner, compare the ordinary
+      probabilistic Sharpe ratio (PSR) against the deflated version (DSR), which raises the
+      benchmark to account for multiple trials.
+    </p>
+  </section>
+</div>
+<section class="experiment-box" aria-labelledby="s2">
+  <div class="topline">
+    <h2 id="s2">Winners crossing 0.95</h2>
+    <span class="stamp">128 paths · 16 candidates</span>
+  </div>
+  <div class="surface">
+    <div class="visual" aria-live="polite">
+      <div id="passes"></div>
+      <p id="verdict" class="note"></p>
+    </div>
+    <div class="dash">
+      <div class="wide">
+        <label for="scenario">Return generator</label
+        ><select id="scenario">
+          <option value="iid_null">No skill</option>
+          <option value="one_edge">One real edge</option>
+          <option value="correlated_null">Correlated noise</option>
+          <option value="skewed_null">Skewed noise</option>
+        </select>
+      </div>
+      <p class="small wide" id="setup"></p>
+    </div>
+  </div>
+</section>
+<details>
+  <summary>Protocol and limitations</summary>
+  <p>
+    The first chart shows mean annualised Sharpe and normal-approximation Monte Carlo intervals of
+    ±1.96 standard errors. The nested candidate pools share samples within a trial. These
+    intervals describe simulation precision.
+  </p>
+  <p>
+    The second study selects on 192 periods and scores the winner on the next 192. DSR uses 16
+    trials even under correlation. The adjustment is therefore sensitive to the effective search
+    size. A stricter filter also rejects some genuine advantages. Historical PBO in the repository
+    uses combinatorially symmetric cross-validation, a separate diagnostic.
+  </p>
+</details>
+<p class="credit">Aibo Ge  ·  Independent replication studies and controlled simulations. The results describe synthetic returns only.</p>
+</article>
+<script>
+(() => {
+"use strict";
+const DATA = {"pools": [{"candidates": 1, "mean_training_sharpe": -0.00609, "mean_test_sharpe": 0.01073, "training_mc_se": 0.02168, "test_mc_se": 0.02209}, {"candidates": 4, "mean_training_sharpe": 1.04655, "mean_test_sharpe": -0.01562, "training_mc_se": 0.01552, "test_mc_se": 0.02184}, {"candidates": 16, "mean_training_sharpe": 1.77854, "mean_test_sharpe": -0.00531, "training_mc_se": 0.01194, "test_mc_se": 0.02204}, {"candidates": 64, "mean_training_sharpe": 2.3558, "mean_test_sharpe": -0.02535, "training_mc_se": 0.01004, "test_mc_se": 0.02223}], "scenarios": {"iid_null": {"n": 128, "psr": 76, "dsr": 0, "pbo": 0.4897, "forward": 57}, "one_edge": {"n": 128, "psr": 128, "dsr": 59, "pbo": 0.0732, "forward": 2}, "correlated_null": {"n": 128, "psr": 38, "dsr": 3, "pbo": 0.4963, "forward": 58}, "skewed_null": {"n": 128, "psr": 68, "dsr": 0, "pbo": 0.5092, "forward": 56}}};
+const $ = id => document.getElementById(id);
+const write = (id, value) => { $(id).textContent = value; };
+const fmt = (x, n=2) => x.toFixed(n).replace('-', '−');
+const pressed = (group, key) => {
+  for (const b of $(group).querySelectorAll('button'))
+    b.setAttribute('aria-pressed', String(b.value === String(key)));
+};
+const mint = "#acf0c5",
+  gold = "#f1bf8c";
+const x = (i) => 85 + i * 155,
+  y = (v) => 219 - 79 * v;
+const text = (x, y, value, c = "#b4c5bb", size = 18) =>
+  `<text x="${x}" y="${y}" font-size="${size}" fill="${c}" text-anchor="middle">${value}</text>`;
+const poly = (key, color) =>
+  `<polyline fill="none" stroke="${color}" stroke-width="3" points="${DATA.pools.map((p, i) => x(i) + "," + y(p[key])).join(" ")}"/>`;
+function pool(size) {
+  const active = DATA.pools.findIndex((p) => p.candidates === size);
+  const item = DATA.pools[active];
+  pressed("pools", size);
+  let svg = `<rect x="${x(active) - 45}" y="7" width="90" height="233" rx="5" fill="#23332a"/>`;
+  for (const v of [0, 1, 2])
+    svg +=
+      `<path d="M48 ${y(v)}H597" stroke="#45564b" stroke-dasharray="4 5"/>` +
+      text(22, y(v) + 6, v);
+  svg += poly("mean_training_sharpe", mint) + poly("mean_test_sharpe", gold);
+  DATA.pools.forEach((p, i) => {
+    const cx = x(i),
+      a = y(p.mean_training_sharpe),
+      b = y(p.mean_test_sharpe);
+    for (const [cy, se, col] of [
+      [a, p.training_mc_se, mint],
+      [b, p.test_mc_se, gold],
+    ]) {
+      const h = se * 1.96 * 79;
+      svg += `<path d="M${cx} ${cy - h}v${2 * h}m-8 0h16m0 ${-2 * h}h-16" fill="none" stroke="${col}" stroke-width="1.5"/>`;
+    }
+    svg += `<circle cx="${cx}" cy="${a}" r="4" fill="${mint}"/><path d="M${cx} ${b - 5}l5 5-5 5-5-5Z" fill="${gold}"/>`;
+    svg +=
+      text(cx, a - 13, fmt(p.mean_training_sharpe), mint) +
+      text(cx, 264, p.candidates, i === active ? mint : undefined);
+  });
+  $("chart").innerHTML = svg;
+  const a = item.mean_training_sharpe,
+    b = item.mean_test_sharpe,
+    delta = 1.96 * item.test_mc_se;
+  write("train", fmt(a));
+  write("test", fmt(b));
+  write("gap", fmt(a - b, 3));
+  write(
+    "estimate",
+    `With ${size} candidate${size === 1 ? "" : "s"}, the 95% interval for the test mean runs from ${fmt(b - delta, 3)} to ${fmt(b + delta, 3)}. It includes zero.`,
+  );
+}
+function scenario() {
+  const key = $("scenario").value;
+  const p = DATA.scenarios[key];
+  $("passes").innerHTML = ["psr", "dsr"]
+    .map(
+      (k) =>
+        `<div class="barline"><span>${k.toUpperCase()}</span><span class="track"><i style="width:${(100 * p[k]) / p.n}%"></i></span><span>${p[k]} / ${p.n}</span></div>`,
+    )
+    .join("");
+  write(
+    "verdict",
+    `In ${p.forward} of ${p.n} paths the selected winner ranked in the bottom half on the next sample.`,
+  );
+  write(
+    "setup",
+    {
+      iid_null: "All 16 return streams are independent Gaussian noise.",
+      one_edge: "The first candidate has a population Sharpe of 0.30 per period.",
+      correlated_null: "All candidates share a common shock. Pairwise correlation is 0.6.",
+      skewed_null: "Returns use centred, negatively skewed chi-square noise.",
+    }[key],
+  );
+}
+$("pools").onclick = (e) => {
+  if (e.target.matches("button")) pool(+e.target.value);
+};
+$("scenario").onchange = scenario;
+pool(64);
+scenario();
+})();
+</script>
+<!-- end case -->
+</body></html>

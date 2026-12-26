@@ -1,0 +1,12 @@
+{
+  "slug": "financial-ml",
+  "title": "Financial ML Lab",
+  "heading": "How much skill can a search invent?",
+  "tag": "Empirical finance  /  Simulation study",
+  "deck": "Give every strategy the same expected return of zero. A larger search still turns up a better-looking winner. Follow that winner into a fresh year and the apparent edge disappears.",
+  "credit": "Aibo Ge  ·  Independent replication studies and controlled simulations. The results describe synthetic returns only.",
+  "data": "summary.json",
+  "scripts": [
+    "demo/view.js"
+  ]
+}

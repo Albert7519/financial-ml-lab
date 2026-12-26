@@ -1,0 +1,95 @@
+<section class="experiment-box" aria-labelledby="pool-heading">
+  <div class="topline">
+    <h2 id="pool-heading">One winner, two samples</h2>
+    <span class="stamp">2,048 trials · annualised Sharpe</span>
+  </div>
+  <div class="surface">
+    <div class="visual">
+      <p class="cap">
+        <span class="green">● Training</span> &nbsp; <span class="yellow">◆ Held out</span> &nbsp;
+        / &nbsp; 95% MC intervals
+      </p>
+      <svg
+        class="plot"
+        viewBox="0 0 600 270"
+        id="chart"
+        role="img"
+        aria-label="Training Sharpe rises as the pool expands while the test result remains near zero"
+      ></svg>
+    </div>
+    <div class="dash">
+      <div class="wide">
+        <p class="label">Candidates in the search</p>
+        <div class="options" id="pools">
+          <button value="1">1</button><button value="4">4</button><button value="16">16</button
+          ><button value="64">64</button>
+        </div>
+      </div>
+      <p id="estimate" class="note wide"></p>
+      <p class="small wide">
+        The horizontal axis gives pool size. The gap uses unrounded means for the same winners.
+      </p>
+    </div>
+  </div>
+  <div class="metrics" aria-live="polite">
+    <div><span>Training mean</span><strong id="train"></strong></div>
+    <div><span>Test mean</span><strong id="test"></strong></div>
+    <div><span>Optimism gap</span><strong id="gap"></strong></div>
+  </div>
+</section>
+<div class="notes">
+  <section>
+    <h2>Why the winner regresses</h2>
+    <p>
+      Each candidate receives 252 independent daily returns for selection and another 252 for
+      testing. The best training score rewards both signal and luck. Here there is only luck, and
+      the second sample has its own independent draw.
+    </p>
+  </section>
+  <section>
+    <h2>Can a stricter threshold help?</h2>
+    <p>
+      The next study fixes the pool at 16. For each simulated winner, compare the ordinary
+      probabilistic Sharpe ratio (PSR) against the deflated version (DSR), which raises the
+      benchmark to account for multiple trials.
+    </p>
+  </section>
+</div>
+<section class="experiment-box" aria-labelledby="s2">
+  <div class="topline">
+    <h2 id="s2">Winners crossing 0.95</h2>
+    <span class="stamp">128 paths · 16 candidates</span>
+  </div>
+  <div class="surface">
+    <div class="visual" aria-live="polite">
+      <div id="passes"></div>
+      <p id="verdict" class="note"></p>
+    </div>
+    <div class="dash">
+      <div class="wide">
+        <label for="scenario">Return generator</label
+        ><select id="scenario">
+          <option value="iid_null">No skill</option>
+          <option value="one_edge">One real edge</option>
+          <option value="correlated_null">Correlated noise</option>
+          <option value="skewed_null">Skewed noise</option>
+        </select>
+      </div>
+      <p class="small wide" id="setup"></p>
+    </div>
+  </div>
+</section>
+<details>
+  <summary>Protocol and limitations</summary>
+  <p>
+    The first chart shows mean annualised Sharpe and normal-approximation Monte Carlo intervals of
+    ±1.96 standard errors. The nested candidate pools share samples within a trial. These
+    intervals describe simulation precision.
+  </p>
+  <p>
+    The second study selects on 192 periods and scores the winner on the next 192. DSR uses 16
+    trials even under correlation. The adjustment is therefore sensitive to the effective search
+    size. A stricter filter also rejects some genuine advantages. Historical PBO in the repository
+    uses combinatorially symmetric cross-validation, a separate diagnostic.
+  </p>
+</details>

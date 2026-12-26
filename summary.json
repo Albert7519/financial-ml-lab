@@ -1,0 +1,62 @@
+{
+  "pools": [
+    {
+      "candidates": 1,
+      "mean_training_sharpe": -0.00609,
+      "mean_test_sharpe": 0.01073,
+      "training_mc_se": 0.02168,
+      "test_mc_se": 0.02209
+    },
+    {
+      "candidates": 4,
+      "mean_training_sharpe": 1.04655,
+      "mean_test_sharpe": -0.01562,
+      "training_mc_se": 0.01552,
+      "test_mc_se": 0.02184
+    },
+    {
+      "candidates": 16,
+      "mean_training_sharpe": 1.77854,
+      "mean_test_sharpe": -0.00531,
+      "training_mc_se": 0.01194,
+      "test_mc_se": 0.02204
+    },
+    {
+      "candidates": 64,
+      "mean_training_sharpe": 2.3558,
+      "mean_test_sharpe": -0.02535,
+      "training_mc_se": 0.01004,
+      "test_mc_se": 0.02223
+    }
+  ],
+  "scenarios": {
+    "iid_null": {
+      "n": 128,
+      "psr": 76,
+      "dsr": 0,
+      "pbo": 0.4897,
+      "forward": 57
+    },
+    "one_edge": {
+      "n": 128,
+      "psr": 128,
+      "dsr": 59,
+      "pbo": 0.0732,
+      "forward": 2
+    },
+    "correlated_null": {
+      "n": 128,
+      "psr": 38,
+      "dsr": 3,
+      "pbo": 0.4963,
+      "forward": 58
+    },
+    "skewed_null": {
+      "n": 128,
+      "psr": 68,
+      "dsr": 0,
+      "pbo": 0.5092,
+      "forward": 56
+    }
+  }
+}

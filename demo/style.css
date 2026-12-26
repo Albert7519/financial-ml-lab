@@ -1,0 +1,23 @@
+.lab .barline {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 14px;
+  font: 0.88rem var(--code);
+  align-items: center;
+  margin: 16px 0;
+}
+.lab .track {
+  display: block;
+  height: 15px;
+  background: var(--dim);
+  border-radius: 2px;
+}
+.lab .track i {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+  border-radius: 2px;
+}
+.lab .barline:last-child i {
+  background: var(--gold);
+}
