@@ -1,18 +1,24 @@
 # Financial ML Lab
 
-[Try the interactive demo](https://albert7519.github.io/projects/financial-ml/)
+[Interactive study](https://albert7519.github.io/projects/financial-ml/) · [中文说明](README.zh-CN.md) · [Full analysis](reports/screen.md) · [Code](src/fml_lab/experiments/screen.py) · [96 settings](reports/screen.json)
 
-**How often does a winning backtest survive the search that produced it?**
+## The search found the signal. The screen discarded it.
 
-[中文说明](README.zh-CN.md) · [Offline explorer](index.html) · [Study report](reports/report.md) · [Path ledger](reports/results.json) · [Method notes](docs/protocol.md)
+Only one of 16 simulated strategies has positive expected returns. At 192 observations the right candidate wins **2,012 of 2,048** searches. Just **994** of those wins clear the deflated Sharpe ratio threshold.
 
-In 2,048 simulated trials, choosing the best of 64 independent zero-skill candidates lifted the mean annualised training Sharpe to **2.36**. Scoring the same winners on independent returns gave **−0.03**. Open `index.html` locally to change the pool size and inspect Monte Carlo intervals.
+The winner helps set its own hurdle. The implementation estimates dispersion from all 16 candidate Sharpe ratios, including the unusually strong one. In a paired diagnostic, removing the known shift only for that dispersion calculation lets another 575 correct selections through. The winner and its returns never change.
 
-![Mean Sharpe by pool size](figure.svg)
+[Read how the hurdle moves](reports/screen.md) or [change the sample size](https://albert7519.github.io/projects/financial-ml/). The diagnostic relies on a known synthetic signal. The sensitivity grid was designed after looking at the pilot.
 
-A second experiment uses 16 candidates and 128 paths. With no signal, **76 of 128** winners crossed the 0.95 probabilistic Sharpe threshold. Applying a deflated Sharpe adjustment reduced that count to **zero**. Change the data generator in the explorer to see what that correction costs when one strategy has an advantage.
+![Selection and screening counts across the four sample lengths](reports/screen.svg)
 
-![Controlled experiments across four search panels and three simulated markets](reports/comparison.png)
+## Where this started
+
+The [first simulation](examples/selection_experiment.py) gives 64 candidates independent noise. Selecting the maximum across them produces a mean annualised training Sharpe of 2.36, followed by −0.03 on a fresh sample. A second pilot, using 16 noise streams and 128 paths, finds that a conventional probabilistic Sharpe screen passes 76 winners and DSR passes zero. Introducing a real shift exposed the cost of that stricter rule.
+
+The [original report in Chinese](reports/report.md) follows the investigation through event labels, costs and validation. In the planted-signal market, combinatorial purged cross-validation and expanding forward validation chose the same policy in 106 of 128 runs. [Recount the pairs](reports/screen.md#a-separate-audit-of-the-validation-choice) before interpreting fold rankings.
+
+[Offline pilot](index.html) · [Pilot paths](reports/results.json) · [Experimental protocol](docs/protocol.md)
 
 ## Reproduce
 
@@ -22,6 +28,7 @@ From a fresh Python 3.12 environment, run the following from this directory. No 
 python -m pip install -c requirements-reproduction.txt -e '.[test,figures]'
 python -m pytest -q
 python examples/selection_experiment.py
+python -m fml_lab.experiments.screen
 python -m fml_lab.experiments --seed 1729 --replications 128 --output replay
 python examples/plot_results.py --input replay/results.json --output replay/comparison.png
 ```

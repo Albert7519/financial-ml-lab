@@ -2,6 +2,18 @@
 
 [在线交互实验](https://albert7519.github.io/projects/financial-ml/)
 
+## 选对了，为什么还会被筛掉？
+
+第一轮模拟中，16 个策略只有一个有正期望。128 次搜索里，125 次找到了它，其中 66 次没有跨过调整后的夏普比率门槛。把这两步合并成一个通过率，恰好掩盖了最值得追的问题。
+
+[后续实验](reports/screen.md)用新种子生成 2,048 个独立样本世界，交叉改变样本长度、候选规模、信号强度和相关性，共 96 组设定。固定 16 个独立候选、单期信号 0.30 和 192 期样本，2,012 次选对，994 次选对且过线。信号本身也会拉大候选夏普比率的离散程度，进而抬高门槛。
+
+保持冠军、收益和矩估计不变，只在估计离散程度时撤去人为加入的均值偏移，有 575 次从未通过变为通过。这个对照依赖模拟器给出的真值，只用于解释机制。实际数据中信号大小未知。运行 `python -m fml_lab.experiments.screen` 可从头生成[结果](reports/screen.json)。
+
+[中文交互研究](https://albert7519.github.io/zh/projects/financial-ml/) · [对照代码](src/fml_lab/experiments/screen.py) · [标量交叉核验](tests/test_screen.py)
+
+## 早期复现
+
 一个独立、可安装的 Python 研究库。五篇期刊论文对应五份推导、一组可执行的合成实验和独立测试。研究关注策略择优如何改变 Sharpe 的证据强度、事件标签何时成熟，以及清除区间重叠后验证成绩能否延续到前推时段。
 
 [实验报告](reports/report.md) · [逐路径结果与环境](reports/results.json) · [文献核查与后续研究](docs/literature.md) · [时间约定、边界与复杂度](docs/protocol.md)
