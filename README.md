@@ -1,5 +1,7 @@
 # Financial ML Lab
 
+[Try the interactive demo](https://albert7519.github.io/projects/financial-ml/)
+
 **How often does a winning backtest survive the search that produced it?**
 
 [中文说明](README.zh-CN.md) · [Offline explorer](index.html) · [Study report](reports/report.md) · [Path ledger](reports/results.json) · [Method notes](docs/protocol.md)

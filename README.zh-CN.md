@@ -1,5 +1,7 @@
 # Financial Machine Learning Reproduction Lab
 
+[在线交互实验](https://albert7519.github.io/projects/financial-ml/)
+
 一个独立、可安装的 Python 研究库。五篇期刊论文对应五份推导、一组可执行的合成实验和独立测试。研究关注策略择优如何改变 Sharpe 的证据强度、事件标签何时成熟，以及清除区间重叠后验证成绩能否延续到前推时段。
 
 [实验报告](reports/report.md) · [逐路径结果与环境](reports/results.json) · [文献核查与后续研究](docs/literature.md) · [时间约定、边界与复杂度](docs/protocol.md)
